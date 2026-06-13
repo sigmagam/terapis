@@ -5,546 +5,203 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DockHub Terabox API — Dokumentasi</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg: #0e0e12;
-    --bg2: #16161d;
-    --bg3: #1e1e28;
-    --border: rgba(255,255,255,0.08);
-    --border2: rgba(255,255,255,0.13);
-    --text: #e8e8f0;
-    --muted: #888899;
-    --hint: #555566;
-    --accent: #7c6dfa;
-    --accent2: #a594ff;
-    --green: #1D9E75;
-    --green-bg: rgba(29,158,117,0.12);
-    --green-text: #5DCAA5;
-    --amber: #BA7517;
-    --amber-bg: rgba(186,117,23,0.12);
-    --amber-text: #FAC775;
-    --red: #A32D2D;
-    --red-bg: rgba(163,45,45,0.12);
-    --red-text: #F09595;
-    --blue: #185FA5;
-    --blue-bg: rgba(24,95,165,0.12);
-    --blue-text: #85B7EB;
-    --mono: 'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace;
-    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --radius: 10px;
-    --radius-sm: 6px;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    font-size: 14px;
-    line-height: 1.7;
-    min-height: 100vh;
-  }
-
-  /* Sidebar */
-  .layout { display: flex; min-height: 100vh; }
-
-  .sidebar {
-    width: 240px;
-    flex-shrink: 0;
-    background: var(--bg2);
-    border-right: 0.5px solid var(--border);
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow-y: auto;
-    padding: 2rem 0;
-  }
-
-  .sidebar-logo {
-    padding: 0 1.25rem 1.5rem;
-    border-bottom: 0.5px solid var(--border);
-    margin-bottom: 1.25rem;
-  }
-
-  .sidebar-logo h1 {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text);
-    letter-spacing: -.2px;
-  }
-
-  .sidebar-logo p {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-
-  .sidebar-section {
-    padding: 0 1.25rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .sidebar-section-label {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--hint);
-    margin-bottom: .5rem;
-  }
-
-  .sidebar-link {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 8px;
-    border-radius: var(--radius-sm);
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 13px;
-    transition: background .15s, color .15s;
-    cursor: pointer;
-  }
-
-  .sidebar-link:hover, .sidebar-link.active {
-    background: rgba(124,109,250,0.1);
-    color: var(--accent2);
-  }
-
-  .sidebar-link i { font-size: 15px; }
-
-  /* Main */
-  .main {
-    flex: 1;
-    max-width: 760px;
-    padding: 3rem 2.5rem;
-    margin: 0 auto;
-  }
-
-  /* Hero */
-  .hero { margin-bottom: 3rem; }
-
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--accent2);
-    background: rgba(124,109,250,0.12);
-    padding: 4px 12px;
-    border-radius: 20px;
-    margin-bottom: 1rem;
-  }
-
-  .hero h1 {
-    font-size: 30px;
-    font-weight: 700;
-    color: var(--text);
-    letter-spacing: -.5px;
-    margin-bottom: .5rem;
-  }
-
-  .hero p {
-    font-size: 15px;
-    color: var(--muted);
-    max-width: 520px;
-  }
-
-  .hero-meta {
-    display: flex;
-    gap: 1.5rem;
-    margin-top: 1.25rem;
-    flex-wrap: wrap;
-  }
-
-  .hero-meta-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .hero-meta-item i { font-size: 14px; }
-
-  .hero-meta-item a { color: var(--blue-text); text-decoration: none; }
-  .hero-meta-item a:hover { text-decoration: underline; }
-
-  /* Section */
-  .section { margin-bottom: 3rem; }
-
-  .section-label {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--hint);
-    margin-bottom: 1rem;
-  }
-
-  .section h2 {
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: .75rem;
-  }
-
-  /* Endpoint box */
-  .endpoint-box {
-    background: var(--bg2);
-    border: 0.5px solid var(--border2);
-    border-radius: var(--radius);
-    padding: 1rem 1.25rem;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-family: var(--mono);
-    font-size: 13px;
-    margin-bottom: 1.25rem;
-    flex-wrap: wrap;
-  }
-
-  .method-badge {
-    background: var(--green-bg);
-    color: var(--green-text);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 5px;
-    letter-spacing: .5px;
-    flex-shrink: 0;
-  }
-
-  .endpoint-url {
-    color: var(--text);
-    word-break: break-all;
-  }
-
-  .endpoint-url .param { color: var(--accent2); }
-
-  /* Params table */
-  .table-wrap {
-    background: var(--bg2);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    margin-bottom: 1.5rem;
-  }
-
-  table { width: 100%; border-collapse: collapse; }
-
-  thead th {
-    text-align: left;
-    padding: 10px 16px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .5px;
-    text-transform: uppercase;
-    color: var(--hint);
-    border-bottom: 0.5px solid var(--border);
-    background: var(--bg3);
-  }
-
-  tbody td {
-    padding: 12px 16px;
-    border-bottom: 0.5px solid var(--border);
-    vertical-align: top;
-    color: var(--text);
-    font-size: 13px;
-  }
-
-  tbody tr:last-child td { border-bottom: none; }
-
-  .param-name { font-family: var(--mono); color: var(--blue-text); }
-
-  .type-badge {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-    background: var(--bg3);
-    padding: 2px 7px;
-    border-radius: 4px;
-  }
-
-  .req-badge {
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--amber-text);
-    background: var(--amber-bg);
-    padding: 2px 6px;
-    border-radius: 4px;
-    margin-left: 6px;
-    letter-spacing: .3px;
-  }
-
-  .desc-text { color: var(--muted); }
-
-  code {
-    font-family: var(--mono);
-    font-size: 12px;
-    background: var(--bg3);
-    padding: 1px 6px;
-    border-radius: 4px;
-    color: var(--text);
-  }
-
-  /* Code block */
-  .code-wrap {
-    background: #111118;
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    margin-bottom: 1.5rem;
-    position: relative;
-  }
-
-  .code-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 14px;
-    background: var(--bg3);
-    border-bottom: 0.5px solid var(--border);
-  }
-
-  .code-lang {
-    font-size: 11px;
-    color: var(--muted);
-    font-family: var(--mono);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .copy-btn {
-    font-size: 11px;
-    padding: 3px 10px;
-    border-radius: 5px;
-    border: 0.5px solid var(--border2);
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-    font-family: var(--sans);
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    transition: all .15s;
-  }
-
-  .copy-btn:hover { background: var(--bg2); color: var(--text); }
-
-  .code-wrap pre {
-    font-family: var(--mono);
-    font-size: 12.5px;
-    line-height: 1.8;
-    color: #d0d0e0;
-    padding: 1.25rem 1.5rem;
-    overflow-x: auto;
-  }
-
-  .t-kw { color: #a594ff; }
-  .t-str { color: #7ECFAD; }
-  .t-num { color: #FAC775; }
-  .t-key { color: #85B7EB; }
-  .t-bool { color: #F09595; }
-  .t-cmt { color: #555577; font-style: italic; }
-  .t-fn { color: #c792ea; }
-  .t-punc { color: #888899; }
-  .t-var { color: #FAC775; }
-
-  /* Response cards */
-  .response-card {
-    background: var(--bg2);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    margin-bottom: .75rem;
-    transition: border-color .15s;
-  }
-
-  .response-card:hover { border-color: var(--border2); }
-
-  .response-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: .875rem 1.25rem;
-    cursor: pointer;
-    user-select: none;
-  }
-
-  .response-header-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .status-pill {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 5px;
-    letter-spacing: .5px;
-  }
-
-  .s-200 { background: var(--green-bg); color: var(--green-text); }
-  .s-400 { background: var(--amber-bg); color: var(--amber-text); }
-  .s-401 { background: var(--amber-bg); color: var(--amber-text); }
-  .s-403 { background: var(--amber-bg); color: var(--amber-text); }
-  .s-429 { background: var(--amber-bg); color: var(--amber-text); }
-  .s-500 { background: var(--red-bg); color: var(--red-text); }
-  .s-502 { background: var(--red-bg); color: var(--red-text); }
-
-  .response-title { font-size: 13px; font-weight: 600; color: var(--text); }
-  .response-desc { font-size: 12px; color: var(--muted); margin-left: 4px; }
-
-  .toggle-icon { font-size: 15px; color: var(--hint); transition: transform .2s; }
-  .toggle-icon.open { transform: rotate(180deg); }
-
-  .response-body {
-    display: none;
-    border-top: 0.5px solid var(--border);
-    background: #111118;
-  }
-
-  .response-body.open { display: block; }
-
-  .response-body pre {
-    font-family: var(--mono);
-    font-size: 12.5px;
-    line-height: 1.8;
-    color: #d0d0e0;
-    padding: 1.25rem 1.5rem;
-    overflow-x: auto;
-  }
-
-  /* Field grid */
-  .field-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-    gap: 10px;
-  }
-
-  .field-card {
-    background: var(--bg2);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: .875rem 1rem;
-    transition: border-color .15s;
-  }
-
-  .field-card:hover { border-color: var(--border2); }
-
-  .field-name {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--blue-text);
-    margin-bottom: 3px;
-  }
-
-  .field-type {
-    font-size: 11px;
-    color: var(--hint);
-    font-family: var(--mono);
-  }
-
-  .field-desc {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 5px;
-    line-height: 1.5;
-  }
-
-  /* Notes */
-  .note-list { display: flex; flex-direction: column; gap: 10px; }
-
-  .note-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 13px;
-    color: var(--muted);
-    background: var(--bg2);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: .875rem 1rem;
-  }
-
-  .note-item i { font-size: 16px; margin-top: 1px; flex-shrink: 0; color: var(--accent2); }
-
-  .note-item a { color: var(--blue-text); text-decoration: none; }
-  .note-item a:hover { text-decoration: underline; }
-
-  /* Divider */
-  .divider {
-    height: 0.5px;
-    background: var(--border);
-    margin: 2.5rem 0;
-  }
-
-  /* Footer */
-  .footer {
-    margin-top: 4rem;
-    padding-top: 1.5rem;
-    border-top: 0.5px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-
-  .footer p { font-size: 12px; color: var(--hint); }
-  .footer a { color: var(--muted); text-decoration: none; }
-  .footer a:hover { color: var(--text); }
-
-  @media (max-width: 700px) {
-    .layout { flex-direction: column; }
-    .sidebar { width: 100%; height: auto; position: static; border-right: none; border-bottom: 0.5px solid var(--border); padding: 1rem; }
-    .main { padding: 1.5rem 1rem; }
-    .sidebar-section { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 0; }
-    .sidebar-section-label { display: none; }
-  }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a10;--bg2:#111118;--bg3:#18181f;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#e2e2ee;--muted:#7777aa;--hint:#44445a;
+  --accent:#7c6dfa;--accent2:#a594ff;
+  --green:#1D9E75;--green-bg:rgba(29,158,117,0.13);--green-text:#5DCAA5;
+  --amber:#BA7517;--amber-bg:rgba(186,117,23,0.13);--amber-text:#FAC775;
+  --red:#A32D2D;--red-bg:rgba(163,45,45,0.13);--red-text:#F09595;
+  --blue:#185FA5;--blue-bg:rgba(24,95,165,0.13);--blue-text:#85B7EB;
+  --mono:'Fira Code',monospace;--r:10px;--r2:6px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;line-height:1.7;min-height:100vh;overflow-x:hidden}
+
+/* ── PARTICLES ── */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.4}
+
+/* ── LAYOUT ── */
+.layout{display:flex;min-height:100vh;position:relative;z-index:1}
+
+/* ── SIDEBAR ── */
+.sidebar{width:230px;flex-shrink:0;background:rgba(11,11,18,0.88);border-right:.5px solid var(--border);position:sticky;top:0;height:100vh;overflow-y:auto;padding:1.75rem 0;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.sidebar-logo{padding:0 1.25rem 1.25rem;border-bottom:.5px solid var(--border);margin-bottom:1.25rem}
+.logo-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(124,109,250,.15);border:.5px solid rgba(124,109,250,.3);border-radius:20px;padding:3px 10px;font-size:11px;color:var(--accent2);margin-bottom:8px}
+.pulse-dot{display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s ease infinite}
+.sidebar-logo h1{font-size:14.5px;font-weight:600;color:var(--text);letter-spacing:-.2px}
+.sidebar-logo p{font-size:11px;color:var(--muted);margin-top:2px}
+.sidebar-section{padding:0 1rem;margin-bottom:1.25rem}
+.sidebar-section-label{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--hint);margin-bottom:.4rem;padding:0 8px}
+.sidebar-link{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--r2);color:var(--muted);text-decoration:none;font-size:12.5px;transition:all .2s;cursor:pointer;position:relative;overflow:hidden}
+.sidebar-link::before{content:'';position:absolute;left:0;top:0;height:100%;width:2px;background:var(--accent);border-radius:0 2px 2px 0;opacity:0;transition:opacity .2s}
+.sidebar-link:hover,.sidebar-link.active{background:rgba(124,109,250,.1);color:var(--accent2)}
+.sidebar-link.active::before{opacity:1}
+.sidebar-link i{font-size:15px}
+
+/* ── MAIN ── */
+.main{flex:1;max-width:740px;padding:2.75rem 2.25rem;margin:0 auto}
+
+/* ── HERO ── */
+.hero{margin-bottom:2.75rem}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);background:rgba(124,109,250,.12);border:.5px solid rgba(124,109,250,.25);padding:4px 12px;border-radius:20px;margin-bottom:.85rem}
+.hero h1{font-size:30px;font-weight:700;letter-spacing:-.6px;margin-bottom:.4rem;background:linear-gradient(135deg,#e2e2ee 0%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:14.5px;color:var(--muted);max-width:490px}
+.hero-meta{display:flex;gap:1.4rem;margin-top:1.1rem;flex-wrap:wrap}
+.hero-meta-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.hero-meta-item i{font-size:14px}
+.hero-meta-item a{color:var(--blue-text);text-decoration:none;transition:color .15s}
+.hero-meta-item a:hover{color:var(--accent2)}
+
+/* ── SECTION ── */
+.section{margin-bottom:2.5rem}
+.section-label{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--hint);margin-bottom:.85rem}
+
+/* ── ENDPOINT BOX ── */
+.endpoint-box{background:var(--bg2);border:.5px solid var(--border2);border-radius:var(--r);padding:.9rem 1.25rem;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12.5px;margin-bottom:1rem;flex-wrap:wrap;transition:border-color .25s,box-shadow .25s;position:relative;overflow:hidden}
+.endpoint-box::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(124,109,250,.04),transparent);pointer-events:none}
+.endpoint-box:hover{border-color:rgba(124,109,250,.35);box-shadow:0 0 20px rgba(124,109,250,.06)}
+.method-badge{background:var(--green-bg);color:var(--green-text);font-size:10px;font-weight:700;padding:3px 9px;border-radius:4px;letter-spacing:.5px;flex-shrink:0;border:.5px solid rgba(29,158,117,.25)}
+.endpoint-url{color:var(--text)}
+.endpoint-url .param{color:var(--accent2)}
+
+/* ── TABLE ── */
+.table-wrap{background:var(--bg2);border:.5px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:1.25rem}
+table{width:100%;border-collapse:collapse}
+thead th{text-align:left;padding:9px 14px;font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--hint);border-bottom:.5px solid var(--border);background:var(--bg3)}
+tbody td{padding:11px 14px;border-bottom:.5px solid var(--border);vertical-align:top;color:var(--text);font-size:13px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(124,109,250,.04)}
+.param-name{font-family:var(--mono);color:var(--blue-text)}
+.type-badge{font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--bg3);padding:2px 6px;border-radius:4px}
+.req-badge{font-size:10px;font-weight:700;color:var(--amber-text);background:var(--amber-bg);padding:2px 6px;border-radius:4px;margin-left:6px;border:.5px solid rgba(186,117,23,.2)}
+.desc-text{color:var(--muted)}
+code{font-family:var(--mono);font-size:11px;background:var(--bg3);padding:1px 5px;border-radius:4px;color:var(--text)}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:4px;margin-bottom:.75rem;background:var(--bg2);border:.5px solid var(--border);border-radius:var(--r2);padding:4px}
+.tab-btn{flex:1;padding:5px 10px;border-radius:4px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:12px;font-family:-apple-system,sans-serif;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:5px}
+.tab-btn.active{background:var(--bg3);color:var(--text)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+
+/* ── CODE BLOCKS ── */
+.code-wrap{background:#0c0c14;border:.5px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:1.25rem;transition:border-color .2s}
+.code-wrap:hover{border-color:var(--border2)}
+.code-toolbar{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:var(--bg3);border-bottom:.5px solid var(--border)}
+.code-lang{font-size:11px;color:var(--muted);font-family:var(--mono);display:flex;align-items:center;gap:6px}
+.copy-btn{font-size:11px;padding:3px 9px;border-radius:4px;border:.5px solid var(--border2);background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .15s}
+.copy-btn:hover{background:var(--bg2);color:var(--text)}
+.copy-btn.copied{color:var(--green-text);border-color:rgba(29,158,117,.3)}
+.code-wrap pre{font-family:var(--mono);font-size:12px;line-height:1.9;color:#c8c8d8;padding:1.1rem 1.4rem;overflow-x:auto}
+.t-kw{color:#a594ff}.t-str{color:#7ECFAD}.t-num{color:#FAC775}.t-key{color:#85B7EB}
+.t-bool{color:#F09595}.t-cmt{color:#444466;font-style:italic}.t-fn{color:#c792ea}
+.t-punc{color:#666688}.t-var{color:#FAC775}
+
+/* ── RESPONSE CARDS ── */
+.response-card{background:var(--bg2);border:.5px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:.6rem;transition:border-color .2s}
+.response-card:hover{border-color:var(--border2)}
+.response-header{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.1rem;cursor:pointer;user-select:none;transition:background .15s}
+.response-header:hover{background:rgba(255,255,255,.02)}
+.response-header-left{display:flex;align-items:center;gap:10px}
+.status-pill{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 9px;border-radius:4px;letter-spacing:.5px}
+.s-200{background:var(--green-bg);color:var(--green-text);border:.5px solid rgba(29,158,117,.2)}
+.s-400,.s-401,.s-403,.s-429{background:var(--amber-bg);color:var(--amber-text);border:.5px solid rgba(186,117,23,.2)}
+.s-500,.s-502{background:var(--red-bg);color:var(--red-text);border:.5px solid rgba(163,45,45,.2)}
+.response-title{font-size:13px;font-weight:600;color:var(--text)}
+.response-desc{font-size:12px;color:var(--muted)}
+.toggle-icon{font-size:14px;color:var(--hint);transition:transform .25s}
+.toggle-icon.open{transform:rotate(180deg)}
+.response-body{display:none;border-top:.5px solid var(--border);background:#0a0a12}
+.response-body.open{display:block;animation:fadeDown .2s ease}
+.response-body pre{font-family:var(--mono);font-size:12px;line-height:1.9;color:#c8c8d8;padding:1rem 1.4rem;overflow-x:auto}
+
+/* ── FIELD GRID ── */
+.field-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.field-card{background:var(--bg2);border:.5px solid var(--border);border-radius:var(--r2);padding:.75rem .875rem;transition:all .2s;position:relative;overflow:hidden}
+.field-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .2s}
+.field-card:hover{border-color:rgba(124,109,250,.3);transform:translateY(-2px);box-shadow:0 4px 16px rgba(124,109,250,.07)}
+.field-card:hover::after{opacity:1}
+.field-name{font-family:var(--mono);font-size:11.5px;color:var(--blue-text);margin-bottom:2px}
+.field-type{font-size:10px;color:var(--hint);font-family:var(--mono)}
+.field-desc{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+/* ── NOTES ── */
+.note-list{display:flex;flex-direction:column;gap:8px}
+.note-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--muted);background:var(--bg2);border:.5px solid var(--border);border-radius:var(--r2);padding:.75rem 1rem;transition:border-color .2s}
+.note-item:hover{border-color:var(--border2)}
+.note-item i{font-size:15px;margin-top:2px;flex-shrink:0;color:var(--accent2)}
+.note-item a{color:var(--blue-text);text-decoration:none}
+.note-item a:hover{text-decoration:underline}
+
+/* ── GLOW LINE / DIVIDER ── */
+.glow-line{height:1px;background:linear-gradient(90deg,transparent,rgba(124,109,250,.35),transparent);margin:2.25rem 0}
+
+/* ── FOOTER ── */
+.footer{margin-top:3rem;padding-top:1.25rem;border-top:.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.footer p{font-size:12px;color:var(--hint)}
+.footer a{font-size:12px;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;transition:color .15s}
+.footer a:hover{color:var(--text)}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── ANIMATIONS ── */
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero{animation:heroIn .65s ease both}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:static;border-right:none;border-bottom:.5px solid var(--border);padding:1rem}
+  .sidebar-section{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0}
+  .sidebar-section-label{display:none}
+  .main{padding:1.5rem 1rem}
+  .hero h1{font-size:22px}
+  .field-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
 </style>
 </head>
 <body>
 
+<canvas id="particles"></canvas>
+
 <div class="layout">
+
   <!-- Sidebar -->
   <nav class="sidebar">
     <div class="sidebar-logo">
+      <div class="logo-badge"><span class="pulse-dot"></span> Live</div>
       <h1>DockHub API</h1>
       <p>Terabox Scraper Docs</p>
     </div>
-
     <div class="sidebar-section">
       <div class="sidebar-section-label">Mulai</div>
       <a class="sidebar-link" href="#overview"><i class="ti ti-book"></i> Overview</a>
       <a class="sidebar-link" href="#endpoint"><i class="ti ti-plug"></i> Endpoint</a>
       <a class="sidebar-link" href="#request"><i class="ti ti-code"></i> Contoh Request</a>
     </div>
-
     <div class="sidebar-section">
       <div class="sidebar-section-label">Response</div>
       <a class="sidebar-link" href="#responses"><i class="ti ti-list-details"></i> Status Codes</a>
       <a class="sidebar-link" href="#fields"><i class="ti ti-layout-grid"></i> Field Reference</a>
     </div>
-
     <div class="sidebar-section">
       <div class="sidebar-section-label">Lainnya</div>
-      <a class="sidebar-link" href="#notes"><i class="ti ti-info-circle"></i> Tips & Catatan</a>
+      <a class="sidebar-link" href="#notes"><i class="ti ti-info-circle"></i> Tips &amp; Catatan</a>
       <a class="sidebar-link" href="https://t.me/textwarp" target="_blank"><i class="ti ti-brand-telegram"></i> Kontak</a>
     </div>
   </nav>
 
-  <!-- Main content -->
+  <!-- Main -->
   <main class="main">
 
     <!-- Hero -->
@@ -560,36 +217,23 @@
     </div>
 
     <!-- Endpoint -->
-    <div class="section" id="endpoint">
+    <div class="section reveal" id="endpoint">
       <div class="section-label">Endpoint</div>
       <div class="endpoint-box">
         <span class="method-badge">GET</span>
         <span class="endpoint-url">https://api.dockhub.dev/terabox?<span class="param">url</span>={terabox_url}&amp;<span class="param">apikey</span>={your_key}</span>
       </div>
-
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Parameter</th>
-              <th>Type</th>
-              <th>Keterangan</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Parameter</th><th>Type</th><th>Keterangan</th></tr></thead>
           <tbody>
             <tr>
-              <td>
-                <span class="param-name">url</span>
-                <span class="req-badge">REQUIRED</span>
-              </td>
+              <td><span class="param-name">url</span><span class="req-badge">REQUIRED</span></td>
               <td><span class="type-badge">string</span></td>
               <td class="desc-text">URL Terabox / 1024Terabox yang ingin di-scrape. Gunakan <code>encodeURIComponent()</code> jika URL mengandung karakter khusus.</td>
             </tr>
             <tr>
-              <td>
-                <span class="param-name">apikey</span>
-                <span class="req-badge">REQUIRED</span>
-              </td>
+              <td><span class="param-name">apikey</span><span class="req-badge">REQUIRED</span></td>
               <td><span class="type-badge">string</span></td>
               <td class="desc-text">API key kamu. Contoh: <code>APIKEY</code></td>
             </tr>
@@ -598,36 +242,44 @@
       </div>
     </div>
 
-    <div class="divider"></div>
+    <div class="glow-line"></div>
 
-    <!-- Request examples -->
-    <div class="section" id="request">
+    <!-- Request Examples -->
+    <div class="section reveal" id="request">
       <div class="section-label">Contoh Request</div>
 
-      <div class="code-wrap">
-        <div class="code-toolbar">
-          <span class="code-lang"><i class="ti ti-terminal-2" style="font-size:13px"></i> cURL</span>
-          <button class="copy-btn" onclick="copyCode('curl-code', this)"><i class="ti ti-copy" style="font-size:12px"></i> Copy</button>
-        </div>
-        <pre id="curl-code"><span class="t-cmt"># Basic request</span>
-<span class="t-kw">curl</span> <span class="t-str">"https://api.dockhub.dev/terabox?url=https://1024terabox.com/s/1sUn6NZlQobR15YN7Im-Nyg&amp;apikey=APIKEY_"</span>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('curl')" id="tab-curl"><i class="ti ti-terminal-2"></i> cURL</button>
+        <button class="tab-btn" onclick="switchTab('js')" id="tab-js"><i class="ti ti-brand-javascript"></i> JavaScript</button>
+        <button class="tab-btn" onclick="switchTab('py')" id="tab-py"><i class="ti ti-brand-python"></i> Python</button>
+      </div>
+
+      <div class="tab-panel active" id="panel-curl">
+        <div class="code-wrap">
+          <div class="code-toolbar">
+            <span class="code-lang"><i class="ti ti-terminal-2" style="font-size:13px"></i> cURL</span>
+            <button class="copy-btn" onclick="copyCode('c1',this)"><i class="ti ti-copy" style="font-size:12px"></i> Copy</button>
+          </div>
+          <pre id="c1"><span class="t-cmt"># Basic request</span>
+<span class="t-kw">curl</span> <span class="t-str">"https://api.dockhub.dev/terabox?url=https://1024terabox.com/s/1sUn6NZlQobR15YN7Im-Nyg&amp;apikey=APIKEY_KAMU"</span>
 
 <span class="t-cmt"># Dengan URL encoded</span>
 <span class="t-kw">curl</span> <span class="t-str">"https://api.dockhub.dev/terabox?url=$(python3 -c "import urllib.parse; print(urllib.parse.quote('https://1024terabox.com/s/1sUn6NZlQobR15YN7Im-Nyg'))")&amp;apikey=APIKEY_KAMU"</span></pre>
+        </div>
       </div>
 
-      <div class="code-wrap">
-        <div class="code-toolbar">
-          <span class="code-lang"><i class="ti ti-brand-javascript" style="font-size:13px"></i> JavaScript</span>
-          <button class="copy-btn" onclick="copyCode('js-code', this)"><i class="ti ti-copy" style="font-size:12px"></i> Copy</button>
-        </div>
-        <pre id="js-code"><span class="t-kw">const</span> <span class="t-var">teraboxUrl</span> = <span class="t-str">"https://1024terabox.com/s/1sUn6NZlQobR15YN7Im-Nyg"</span>;
+      <div class="tab-panel" id="panel-js">
+        <div class="code-wrap">
+          <div class="code-toolbar">
+            <span class="code-lang"><i class="ti ti-brand-javascript" style="font-size:13px"></i> JavaScript</span>
+            <button class="copy-btn" onclick="copyCode('c2',this)"><i class="ti ti-copy" style="font-size:12px"></i> Copy</button>
+          </div>
+          <pre id="c2"><span class="t-kw">const</span> <span class="t-var">teraboxUrl</span> = <span class="t-str">"https://1024terabox.com/s/1sUn6NZlQobR15YN7Im-Nyg"</span>;
 <span class="t-kw">const</span> <span class="t-var">apiKey</span> = <span class="t-str">"APIKEY_KAMU"</span>;
 
 <span class="t-kw">const</span> <span class="t-var">res</span> = <span class="t-kw">await</span> <span class="t-fn">fetch</span>(
-  <span class="t-str">`https://api.dockhub.dev/terabox?url=<span class="t-kw">${</span><span class="t-fn">encodeURIComponent</span>(<span class="t-var">teraboxUrl</span>)<span class="t-kw">}</span>&amp;apikey=<span class="t-kw">${</span><span class="t-var">apiKey</span><span class="t-kw">}</span>`</span>
+  <span class="t-str">`https://api.dockhub.dev/terabox?url=${<span class="t-fn">encodeURIComponent</span>(<span class="t-var">teraboxUrl</span>)}&amp;apikey=${<span class="t-var">apiKey</span>}`</span>
 );
-
 <span class="t-kw">const</span> <span class="t-var">data</span> = <span class="t-kw">await</span> <span class="t-var">res</span>.<span class="t-fn">json</span>();
 
 <span class="t-kw">if</span> (<span class="t-var">data</span>.<span class="t-var">status</span> === <span class="t-str">"success"</span>) {
@@ -635,14 +287,16 @@
     console.<span class="t-fn">log</span>(<span class="t-var">file</span>.<span class="t-var">filename</span>, <span class="t-var">file</span>.<span class="t-var">download_link</span>);
   });
 }</pre>
+        </div>
       </div>
 
-      <div class="code-wrap">
-        <div class="code-toolbar">
-          <span class="code-lang"><i class="ti ti-brand-python" style="font-size:13px"></i> Python</span>
-          <button class="copy-btn" onclick="copyCode('py-code', this)"><i class="ti ti-copy" style="font-size:12px"></i> Copy</button>
-        </div>
-        <pre id="py-code"><span class="t-kw">import</span> requests
+      <div class="tab-panel" id="panel-py">
+        <div class="code-wrap">
+          <div class="code-toolbar">
+            <span class="code-lang"><i class="ti ti-brand-python" style="font-size:13px"></i> Python</span>
+            <button class="copy-btn" onclick="copyCode('c3',this)"><i class="ti ti-copy" style="font-size:12px"></i> Copy</button>
+          </div>
+          <pre id="c3"><span class="t-kw">import</span> requests
 
 <span class="t-var">params</span> = {
     <span class="t-str">"url"</span>: <span class="t-str">"https://1024terabox.com/s/1sUn6NZlQobR15YN7Im-Nyg"</span>,
@@ -655,16 +309,16 @@
 <span class="t-kw">if</span> <span class="t-var">data</span>[<span class="t-str">"status"</span>] == <span class="t-str">"success"</span>:
     <span class="t-kw">for</span> <span class="t-var">file</span> <span class="t-kw">in</span> <span class="t-var">data</span>[<span class="t-str">"files"</span>]:
         <span class="t-fn">print</span>(<span class="t-var">file</span>[<span class="t-str">"filename"</span>], <span class="t-str">"-"</span>, <span class="t-var">file</span>[<span class="t-str">"download_link"</span>])</pre>
+        </div>
       </div>
     </div>
 
-    <div class="divider"></div>
+    <div class="glow-line"></div>
 
-    <!-- Response codes -->
-    <div class="section" id="responses">
-      <div class="section-label">Status Codes & Response</div>
+    <!-- Response Codes -->
+    <div class="section reveal" id="responses">
+      <div class="section-label">Status Codes &amp; Response</div>
 
-      <!-- 200 -->
       <div class="response-card">
         <div class="response-header" onclick="toggle('r200')">
           <div class="response-header-left">
@@ -703,7 +357,6 @@
         </div>
       </div>
 
-      <!-- 400 -->
       <div class="response-card">
         <div class="response-header" onclick="toggle('r400')">
           <div class="response-header-left">
@@ -722,7 +375,6 @@
         </div>
       </div>
 
-      <!-- 401 -->
       <div class="response-card">
         <div class="response-header" onclick="toggle('r401')">
           <div class="response-header-left">
@@ -741,7 +393,6 @@
         </div>
       </div>
 
-      <!-- 403 -->
       <div class="response-card">
         <div class="response-header" onclick="toggle('r403')">
           <div class="response-header-left">
@@ -761,7 +412,6 @@
         </div>
       </div>
 
-      <!-- 429 -->
       <div class="response-card">
         <div class="response-header" onclick="toggle('r429')">
           <div class="response-header-left">
@@ -781,7 +431,6 @@
         </div>
       </div>
 
-      <!-- 502 -->
       <div class="response-card">
         <div class="response-header" onclick="toggle('r502')">
           <div class="response-header-left">
@@ -800,7 +449,6 @@
         </div>
       </div>
 
-      <!-- 500 -->
       <div class="response-card">
         <div class="response-header" onclick="toggle('r500')">
           <div class="response-header-left">
@@ -818,146 +466,148 @@
 <span class="t-punc">}</span></pre>
         </div>
       </div>
-
     </div>
 
-    <div class="divider"></div>
+    <div class="glow-line"></div>
 
-    <!-- Field reference -->
-    <div class="section" id="fields">
+    <!-- Field Reference -->
+    <div class="section reveal" id="fields">
       <div class="section-label">Field Reference — Response 200</div>
       <div class="field-grid">
-        <div class="field-card">
-          <div class="field-name">status</div>
-          <div class="field-type">string</div>
-          <div class="field-desc">"success" atau "error"</div>
-        </div>
-        <div class="field-card">
-          <div class="field-name">source</div>
-          <div class="field-type">string</div>
-          <div class="field-desc">SCRAPED_NEW = fresh, CACHED = dari cache</div>
-        </div>
-        <div class="field-card">
-          <div class="field-name">is_private</div>
-          <div class="field-type">boolean</div>
-          <div class="field-desc">true jika link butuh password</div>
-        </div>
-        <div class="field-card">
-          <div class="field-name">total_files</div>
-          <div class="field-type">integer</div>
-          <div class="field-desc">Jumlah file dalam link tersebut</div>
-        </div>
-        <div class="field-card">
-          <div class="field-name">files[].filename</div>
-          <div class="field-type">string</div>
-          <div class="field-desc">Nama file asli dari Terabox</div>
-        </div>
-        <div class="field-card">
-          <div class="field-name">files[].size</div>
-          <div class="field-type">integer</div>
-          <div class="field-desc">Ukuran file dalam bytes</div>
-        </div>
-        <div class="field-card">
-          <div class="field-name">files[].path</div>
-          <div class="field-type">string</div>
-          <div class="field-desc">Path file di folder Terabox</div>
-        </div>
-        <div class="field-card">
-          <div class="field-name">files[].thumbnail</div>
-          <div class="field-type">string</div>
-          <div class="field-desc">URL thumbnail / preview gambar</div>
-        </div>
-        <div class="field-card">
-          <div class="field-name">files[].download_link</div>
-          <div class="field-type">string</div>
-          <div class="field-desc">Direct download URL (sementara, bisa expire)</div>
-        </div>
-        <div class="field-card">
-          <div class="field-name">author</div>
-          <div class="field-type">string</div>
-          <div class="field-desc">Nama penyedia API</div>
-        </div>
-        <div class="field-card">
-          <div class="field-name">contact</div>
-          <div class="field-type">string</div>
-          <div class="field-desc">Link kontak support</div>
-        </div>
-        <div class="field-card">
-          <div class="field-name">request_url</div>
-          <div class="field-type">string</div>
-          <div class="field-desc">URL asli yang di-request</div>
-        </div>
+        <div class="field-card"><div class="field-name">status</div><div class="field-type">string</div><div class="field-desc">"success" atau "error"</div></div>
+        <div class="field-card"><div class="field-name">source</div><div class="field-type">string</div><div class="field-desc">SCRAPED_NEW = fresh, CACHED = dari cache</div></div>
+        <div class="field-card"><div class="field-name">is_private</div><div class="field-type">boolean</div><div class="field-desc">true jika link butuh password</div></div>
+        <div class="field-card"><div class="field-name">total_files</div><div class="field-type">integer</div><div class="field-desc">Jumlah file dalam link tersebut</div></div>
+        <div class="field-card"><div class="field-name">files[].filename</div><div class="field-type">string</div><div class="field-desc">Nama file asli dari Terabox</div></div>
+        <div class="field-card"><div class="field-name">files[].size</div><div class="field-type">integer</div><div class="field-desc">Ukuran file dalam bytes</div></div>
+        <div class="field-card"><div class="field-name">files[].path</div><div class="field-type">string</div><div class="field-desc">Path file di folder Terabox</div></div>
+        <div class="field-card"><div class="field-name">files[].thumbnail</div><div class="field-type">string</div><div class="field-desc">URL thumbnail / preview gambar</div></div>
+        <div class="field-card"><div class="field-name">files[].download_link</div><div class="field-type">string</div><div class="field-desc">Direct download URL (bisa expire)</div></div>
+        <div class="field-card"><div class="field-name">author</div><div class="field-type">string</div><div class="field-desc">Nama penyedia API</div></div>
+        <div class="field-card"><div class="field-name">contact</div><div class="field-type">string</div><div class="field-desc">Link kontak support</div></div>
+        <div class="field-card"><div class="field-name">request_url</div><div class="field-type">string</div><div class="field-desc">URL asli yang di-request</div></div>
       </div>
     </div>
 
-    <div class="divider"></div>
+    <div class="glow-line"></div>
 
     <!-- Notes -->
-    <div class="section" id="notes">
-      <div class="section-label">Tips & Catatan</div>
+    <div class="section reveal" id="notes">
+      <div class="section-label">Tips &amp; Catatan</div>
       <div class="note-list">
-        <div class="note-item">
-          <i class="ti ti-link"></i>
-          <span>Selalu gunakan <code>encodeURIComponent(url)</code> sebelum memasukkan URL ke parameter, terutama jika URL mengandung <code>&amp;</code> atau <code>=</code>.</span>
-        </div>
-        <div class="note-item">
-          <i class="ti ti-database"></i>
-          <span><code>source: "SCRAPED_NEW"</code> berarti data fresh langsung dari Terabox. <code>CACHED</code> berarti diambil dari cache server — lebih cepat tapi mungkin tidak selalu up-to-date.</span>
-        </div>
-        <div class="note-item">
-          <i class="ti ti-clock"></i>
-          <span><code>download_link</code> bersifat sementara dan bisa expire. Segera gunakan setelah mendapat response — jangan simpan terlalu lama.</span>
-        </div>
-        <div class="note-item">
-          <i class="ti ti-brand-telegram"></i>
-          <span>Butuh bantuan atau API key baru? Hubungi kami di <a href="https://t.me/textwarp" target="_blank">t.me/textwarp</a></span>
-        </div>
+        <div class="note-item"><i class="ti ti-link"></i><span>Selalu gunakan <code>encodeURIComponent(url)</code> sebelum memasukkan URL ke parameter, terutama jika URL mengandung <code>&amp;</code> atau <code>=</code>.</span></div>
+        <div class="note-item"><i class="ti ti-database"></i><span><code>source: "SCRAPED_NEW"</code> berarti data fresh langsung dari Terabox. <code>CACHED</code> berarti diambil dari cache server — lebih cepat tapi mungkin tidak selalu up-to-date.</span></div>
+        <div class="note-item"><i class="ti ti-clock"></i><span><code>download_link</code> bersifat sementara dan bisa expire. Segera gunakan setelah mendapat response — jangan simpan terlalu lama.</span></div>
+        <div class="note-item"><i class="ti ti-brand-telegram"></i><span>Butuh bantuan atau API key baru? Hubungi kami di <a href="https://t.me/textwarp" target="_blank">t.me/textwarp</a></span></div>
       </div>
     </div>
 
-    <!-- Footer -->
     <div class="footer">
       <p>DockHub API &mdash; Terabox Scraper &copy; ACCEL MARKET</p>
-      <a href="https://t.me/textwarp" target="_blank">Kontak &rarr;</a>
+      <a href="https://t.me/textwarp" target="_blank"><i class="ti ti-brand-telegram"></i> Kontak</a>
     </div>
 
   </main>
 </div>
 
 <script>
+/* ── PARTICLES ── */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, pts = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function mkPt() {
+  return {
+    x: Math.random() * W, y: Math.random() * H,
+    vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+    r: Math.random() * 1.6 + .4, a: Math.random() * .6 + .2
+  };
+}
+for (let i = 0; i < 80; i++) pts.push(mkPt());
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  pts.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(124,109,250,${p.a * .55})`;
+    ctx.fill();
+  });
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 130) {
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x, pts[i].y);
+        ctx.lineTo(pts[j].x, pts[j].y);
+        ctx.strokeStyle = `rgba(124,109,250,${(1 - d / 130) * .14})`;
+        ctx.lineWidth = .5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* ── TOGGLE RESPONSE ── */
 function toggle(id) {
-  const body = document.getElementById(id);
-  const icon = document.getElementById('icon-' + id);
-  const isOpen = body.classList.contains('open');
-  body.classList.toggle('open', !isOpen);
-  icon.classList.toggle('open', !isOpen);
+  const b = document.getElementById(id);
+  const ic = document.getElementById('icon-' + id);
+  const open = b.classList.contains('open');
+  b.classList.toggle('open', !open);
+  ic.classList.toggle('open', !open);
 }
 
+/* ── COPY CODE ── */
 function copyCode(id, btn) {
-  const el = document.getElementById(id);
-  const text = el.innerText;
-  navigator.clipboard.writeText(text).then(() => {
+  const txt = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(txt).then(() => {
     btn.innerHTML = '<i class="ti ti-check" style="font-size:12px"></i> Copied!';
+    btn.classList.add('copied');
     setTimeout(() => {
       btn.innerHTML = '<i class="ti ti-copy" style="font-size:12px"></i> Copy';
+      btn.classList.remove('copied');
     }, 1500);
   });
 }
 
-// Active sidebar link on scroll
-const sections = ['overview','endpoint','request','responses','fields','notes'];
-const links = document.querySelectorAll('.sidebar-link[href^="#"]');
+/* ── TABS ── */
+function switchTab(t) {
+  ['curl', 'js', 'py'].forEach(k => {
+    document.getElementById('tab-' + k).classList.toggle('active', k === t);
+    document.getElementById('panel-' + k).classList.toggle('active', k === t);
+  });
+}
 
+/* ── SCROLL REVEAL ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── ACTIVE SIDEBAR ── */
+const sections = ['overview', 'endpoint', 'request', 'responses', 'fields', 'notes'];
+const links = document.querySelectorAll('.sidebar-link[href^="#"]');
 window.addEventListener('scroll', () => {
-  let current = '';
+  let cur = '';
   sections.forEach(id => {
     const el = document.getElementById(id);
-    if (el && window.scrollY >= el.offsetTop - 100) current = id;
+    if (el && window.scrollY >= el.offsetTop - 130) cur = id;
   });
-  links.forEach(l => {
-    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
-  });
-});
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + cur));
+}, { passive: true });
 </script>
 
 </body>
